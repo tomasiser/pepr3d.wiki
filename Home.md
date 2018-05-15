@@ -7,4 +7,7 @@
 * 📅 Meetings: https://docs.google.com/document/d/1Z0SfKZ67coOuqDCcDPJBvNWKGK7OiP8ikpERqTfAcbU
 * 🏭 Architecture: https://docs.google.com/document/d/1bLHVVYEjiVFzUQrXyiD6kzxD1U60WQuClNZDcITsFIY
 
-## Wiki Links
+## Local Wiki Links
+
+* **[[Coding Conventions]]**
+* **[[Specification Draft]]**
