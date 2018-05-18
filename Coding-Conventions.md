@@ -40,6 +40,7 @@
 
 ## Tools
 * Install clang-format, use provided .clang-format file. [Get clang format here.](https://llvm.org/builds), install LLVM package and the plugin to VisualStudio. Allow LLVM to add to path.
+    * *Update:* Visual Studio 15.7.1 supports .clang-format files without the need for plugins: Tools → Options... → Text Editor → C/C++ → Formatting → General → ClangFormat execution.
 * Install git, use git.
 * Use google tests. When adding a new functionality, add unit tests that go along with it. Try to be hard and test the code proper.
 
