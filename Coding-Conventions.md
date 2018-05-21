@@ -31,6 +31,7 @@
     * Familiarize yourself with move semantics
     * Use static_cast\<T>(variable) instead of T(variable) or (T)variable
     * For null pointers do not use 0, use nullptr
+    * Comparing pointers should be done with nullptr, eg.: while(pointer != nullptr) { ... }
 
 * Input paramters are **ALWAYS** const
 
