@@ -43,6 +43,8 @@ Generally, objects consisting of more materials (e.g., more than one color) must
 
 When importing a multi-material object into Slic3r PE, select all the `.stl` files of the object and drag&drop them together into the slicer window. When doing it this way, the slicer will ask you whether all files form a single multi-material object. Select that **yes**, they do form a single object. This way, the slicer will generate a correct G-code for multi-material printing.
 
+In order to edit the colors of the different `.stl` parts, double click the object in the right pane.
+
 > **Important!** If you imported the `.stl` files separately, the slicer would possibly not generate a correct G-code.
 
 > **Important!** When importing multiple `.stl` files together as a multi-material object, the new Slic3r PE automatically handles self-intersections in the order of import (i.e., usually in alphabetical order of the file names). **Example:** Let `1_head.stl` be a complete object of a human head (including both eyes) and `2_righteye.stl` is just a right eye of the face. When imported together to Slic3r PE, we can choose `1_head.stl` to be printed one color and `2_righteye.stl` another color and we would get the right eye printed in a different color, even though `1_head.stl` already includes the right eye.
