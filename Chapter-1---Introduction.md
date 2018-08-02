@@ -8,7 +8,7 @@ FDM printing is a relatively simple process - a printer head melts the plastic f
 
 ## 1.2 Prusa environment
 
-The Prusa environment is very similar to the general description we provided in the section 1.1. For the puprose of our project, the most important concept in the Prusa environment is the slicer. The slicer is a program that receives the 3d model the user wishes to print out and creates the instructions for the Prusa 3d Printer - a G-code file. The file is then transfered to the printer, which then executes the commands in the G-code file. The slicer has to plan the movement of the head for the whole print. This includes several crucial things:
+The Prusa environment is very similar to the general description we provided in the section 1.1. For the puprose of our project, the most important concept in the Prusa environment is the slicer. The slicer is a program that receives the 3D model the user wishes to print out and creates the instructions for the Prusa 3D Printer - a G-code file. The file is then transfered to the printer, which then executes the commands in the G-code file. The slicer has to plan the movement of the head for the whole print. This includes several crucial things:
 
 * Covering the whole area of each layer
 * Reinforcing the walls of the object to make them sturdier
@@ -42,13 +42,15 @@ The closest existing software is Autodesk Meshmixer (http://www.meshmixer.com/),
 
 Microsoft 3D Builder (https://www.microsoft.com/en-us/p/3d-builder/9wzdncrfj3t6?activetab=pivot%3Aoverviewtab) is another application that handles 3D models but we have not found a way to make it create anything remotely applicable to FDM printing.
 
+Any 3D computer graphics program for making 3D models in which the model can be created or splitted by colors manually. However, this process would be very time comsuming for the user and practically unusable on a larger scale.
+
 ## 1.5 Challenges in this project
 
 This section should briefly familiarize the reader with some of the parts of the application we think will be difficult to implement correctly, before we present the full program specification.
 
 ### 1.5.1 Handling the geometry during editing
 
-We want our application to be able to emboss text on the surface of the object, detect edges and stop painting the color during bucket fills, allow the user to paint fine details on a rough triangle mesh. All of these things require some degree of subdividing the triangle mesh to allow the user to create small details. We think that this potentially could involve some difficult problems - we have to allow the user to subdivide the triangle mesh enough to actually allow him to create fine details on the surface. However, the if the user goes overboard with the subdivision, the model will be too complex to print or even handle inside a desktop PC.
+We want our application to be able to emboss text on the surface of the object, detect edges and stop painting the color during bucket fills, allow the user to paint fine details on a rough triangle mesh. All of these things require some degree of subdividing the triangle mesh to allow the user to create small details. We think that this could potentially involve some difficult problems - we have to allow the user to subdivide the triangle mesh enough to actually allow him to create fine details on the surface. However, the if the user goes overboard with the subdivision, the model will be too complex to print or even handle inside a desktop PC.
 
 ### 1.5.2 Exporting the finished objects
 
@@ -56,7 +58,7 @@ After the user is done painting, the application will have to separate the desig
 
 ### 1.5.3 Performance
 
-Handling complex geometry is a very taxing task for the user's computer. This application is targeted on beginner-level customers of simple and non-expensive 3D printers. Therefore the application cannot be too hardware demanding - it has to run smoothly on an average 3 year old PC or Notebook. We expect it is going to be hard to ensure this is the case.
+Handling complex geometry is a very taxing task for the user's computer. This application is targeted on beginner-level customers of simple and non-expensive 3D printers. Therefore the application cannot be too hardware demanding - it has to run smoothly on an average 3 year old PC or notebook. We expect it is going to be hard to ensure this is the case.
 
 
 
