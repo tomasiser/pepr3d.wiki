@@ -20,7 +20,7 @@
 ### Komponenta 1 (Application + UI)
 * OpenGL, imgui
 
-### Komponenta 2 (Command Queue)
+### Komponenta 2 (Command Stack)
 * Undo, commandy pro Tooly, snapshoty
 
 ### Komponenta 3 (Tools)
