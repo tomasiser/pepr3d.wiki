@@ -1,25 +1,20 @@
-# Triangle painting using per-triangle distance field
-Pros:
-- Easy conversion to colored stl
-- Simple tools
-
-Cons:
-- Requires similar triangle size to keep uniform detail density
+# Triangle painting using triangle splits
+- Every triangle can be split by a straight line into a filled and empty part
+- Changing this line within one triangle is only matter of attribute update and not a geometry change
+- Each color requires one layer (or less when combining using binary counting)
 
 
-## Representation
-Mesh consists of triangles
-- No shared verticies (Vertices at the same position have an instance for each triangle they belong to)
-- Every vertex instance has a DF value (-1, 1)
-- "-1" means the vertex is farthest from the border, on the FILLED part
-- "1" means the vertex is farthest from the border, on the UNFILLED part 
--- TODO -- what value means as a barycentric coordinate
-
-==> Every triangle can be split by a straight line into a filled and empty part
+## Implementation
+- 8 Triangle types based on which part is filled
+- splitting based on _splitValue_ defined for each side
+- _splitValue_ defines ratio between both split segments
+![](https://i.imgur.com/gFntgDZ.jpg)
 
 
 
-## Requirements for mesh triangle density
-- Mesh must be subdivided into triangles of roughly equal size (smaller triangles allow more detail)
-- It is not required to subdivide the whole mesh, subdivisions may be created as required by brush strokes
+## Requirements
+- Mesh consists of independent triangles
+- No shared vertices (Vertices at the same position have an instance for each triangle they belong to)
+- Mesh must be subdivided to create high-frequency detail
+
 
