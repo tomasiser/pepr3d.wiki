@@ -34,7 +34,7 @@ class MyCommand: public CommandBase<Geometry> {
     std::string_view getDescription() const override { return "My command description"; }
 
 protected:
-    // Will be called when CommandManager wants to apply this command on target
+    // Will be called when CommandManager wants to apply this command to target
     void run(IntegerState& target) const override {
 
     // Do some change to the target
@@ -44,3 +44,46 @@ protected:
 ```
 All changes to the target should happen only in the `run()` method. There is no need to store a pointer to the target or volatile data inside the command. The command should produce consistent results when being used a target with the same state.
 
+# Advanced usage
+## Creating snapshots after slow commands
+Some commands might be more computationally expensive than others, causing unnecessary delay when the user tries to undo a following command. This can be avoided by making the **CommandManager** always create a snapshot of the target's state after the command. The snapshot will be used to continue from a newer state of the target.
+
+```c++
+class MySlowCommand: public CommandBase<Geometry> {
+public:
+
+    // Mark this command as a slow (thus requesting a snapshot after)
+    // by passing a boolean parameter to the CommandBase constructor
+    MySlowCommand():
+        CommandBase(true) {}
+    ...
+    // Other CommandBase methods
+    ...
+};
+```
+
+## Joining commands together
+Sometimes there are lots of small changes to the target, that would ideally be grouped and undo-ed together. Command joining allows us to do that.
+
+Command joining merges the changes of a new command to the changes of the previous one.
+
+```c++
+class MyJoinableCommand: public CommandBase<Geometry> {
+// Identifier unique for each group of joinable commands
+static const uint64_t myCommandId = 0x1234567890abcdef;
+public:
+    
+    MyJoinableCommand():
+        CommandBase(false, myCommandId) {}
+
+    bool joinCommand(const CommandBase& other) override {
+        // Code that joins the other command into this one
+        // The other command will still be executed, but will not be saved  
+
+        return true; // return true on success
+    }
+    ...
+    // Other CommandBase methods
+    ...
+};
+```
