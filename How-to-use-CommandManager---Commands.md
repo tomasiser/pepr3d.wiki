@@ -9,7 +9,7 @@ class Geometry {...};
 Geometry myGeometry{};
 
 // Create CommandManager that will do edits to our Geometry instance as its target
-CommandManager<Geometry> cm(myGeometry);
+CommandManager<Geometry> commandManager(myGeometry);
 ```
 
 To allow the **CommandManager** to work with a target, it must be able to save and restore it's state. This is done via two methods:
@@ -43,6 +43,50 @@ protected:
 }
 ```
 All changes to the target should happen only in the `run()` method. There is no need to store a pointer to the target or volatile data inside the command. The command should produce consistent results when being used a target with the same state.
+
+#### Executing the commands
+Every command instance must be executed exactly once. The recommended way to do so is to construct the command instance and immediately pass it to the **CommandManager**, which will handle the execution.
+
+```c++
+... 
+// Creates an instance of MyCommand, 
+// which will be immediately passed into commandManager and executed
+commandManager.execute(std::make_unique<MyCommand>());
+
+// Executing the command again requires creating a new instance
+commandManager.execute(std::make_unique<MyCommand>());
+
+// Both commands are now undoable
+assert(commandManager.canUndo() == true);
+
+// Undo the second command
+commandManager.undo();
+
+// Undo the first command
+commandManager.undo();
+
+// Both commands can be redone
+assert(commandManager.canRedo() == true)
+
+// Executing any other command will make us lose the possibility to redo
+commandManager.execute(std::make_unique<MyCommand>());
+```
+
+#### Setting up your command data
+```c++
+// You can pass parameters to your command's constructor
+commandManager.execute(std::make_unique<MyCommand>(1,2,3,4,5));
+
+// If you need a more complicated process to set up your command:
+auto myCommandPtr = std::make_unique<MyCommand>();
+myCommandPtr->myData = 1;
+myCommandPtr->moreData = 5;
+myCommandPtr->mySetupFunction();
+
+// Pass the pointer as an R-value
+// This makes it possible for commandManager to take ownership
+commandManager.execute(std::move(myCommandPtr));
+```
 
 # Advanced usage
 ## Creating snapshots after slow commands
