@@ -1,4 +1,8 @@
 # Triangle painting using triangle splits
+
+# NOTE: Possible problems with multiple colors sharing one triangle (order of overlapping, drawing moves others colors away in a way that may create a hole, or the triangle must be segmented in a way that removes shared color vert)
+
+
 - Every triangle can be split by a straight line into a filled and empty part
 - Changing this line within one triangle is only matter of attribute update and not a geometry change
 - Each color requires one layer (or less when combining using binary counting)
