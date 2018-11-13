@@ -114,15 +114,16 @@ Command joining merges the changes of a new command to the changes of the previo
 ```c++
 class MyJoinableCommand: public CommandBase<Geometry> {
 // Identifier unique for each group of joinable commands
-static const uint64_t myCommandId = 0x1234567890abcdef;
 public:
     
     MyJoinableCommand():
-        CommandBase(false, myCommandId) {}
+        CommandBase(false, true /*join this command with the previous one */) {}
 
     bool joinCommand(const CommandBase& other) override {
         // Code that joins the other command into this one
         // The other command will still be executed, but will not be saved  
+
+        // try dynamic_cast<> to get specialized pointer/ref
 
         return true; // return true on success
     }
