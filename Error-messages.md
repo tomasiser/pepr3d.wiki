@@ -1,0 +1,1 @@
+More information about error messages and console logging.
