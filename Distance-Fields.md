@@ -1,3 +1,6 @@
+# Distance fields are not used in this project
+
+
 ## Distance fields notes
 ### What are distance fields
 A gridded structure, where each cell represents the shortest distance to a cell with some other property. 
