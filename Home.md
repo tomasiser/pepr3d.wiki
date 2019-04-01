@@ -10,6 +10,7 @@ https://github.com/tomasiser/pepr3d/releases
 * 📋 Specification: http://www.ksi.mff.cuni.cz/sw-projekty/zadani/p3d_spec.pdf
 * 📋 Documentation: https://github.com/tomasiser/pepr3d/releases/download/v1.0/Pepr3D-Documentation.pdf
 * 💻 Generated source-code documentation: https://tomasiser.github.io/pepr3d/
+* ⚙️ How to build: https://github.com/tomasiser/pepr3d/blob/master/BUILD.md
 
 ## Local Wiki Links
 
